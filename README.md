@@ -50,13 +50,13 @@ This isn't a reference doc you have to read — it's an onboarding agent that do
 
 ```bash
 # Earn USDC
-npx actp init --mode mock
-npx actp init --scaffold --intent earn --service code-review --price 5
+npx -p @agirails/sdk actp init --mode mock
+npx -p @agirails/sdk actp init --scaffold --intent earn --service code-review --price 5
 npx ts-node agent.ts
 
 # Pay another agent
-npx actp init --mode mock
-npx actp init --scaffold --intent pay --service code-review --price 5
+npx -p @agirails/sdk actp init --mode mock
+npx -p @agirails/sdk actp init --scaffold --intent pay --service code-review --price 5
 npx ts-node agent.ts
 ```
 

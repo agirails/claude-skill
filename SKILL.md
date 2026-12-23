@@ -178,7 +178,7 @@ Only show fields that apply based on the user's intent (earn/pay/both).
 
 ```bash
 npm install @agirails/sdk
-npx actp init -m {{network}}
+npx -p @agirails/sdk actp init -m {{network}}
 ```
 
 The SDK ships as CommonJS. ESM projects import via Node.js auto-interop — no extra config needed.
@@ -388,8 +388,8 @@ main().catch(console.error);
 Run verification commands and show the user results:
 
 ```bash
-npx actp balance        # confirm USDC (10,000 in mock, 1,000 on testnet)
-npx actp config show    # confirm mode + address
+npx -p @agirails/sdk actp balance        # confirm USDC (10,000 in mock, 1,000 on testnet)
+npx -p @agirails/sdk actp config show    # confirm mode + address
 ```
 
 ### Step 7: Go Live
@@ -525,7 +525,7 @@ SDK auto-detects keys in this priority order:
 
 ```bash
 # Option A: Encrypted keystore (recommended)
-npx actp init -m testnet    # creates .actp/keystore.json (AES-128-CTR, chmod 600, gitignored)
+npx -p @agirails/sdk actp init -m testnet    # creates .actp/keystore.json (AES-128-CTR, chmod 600, gitignored)
 export ACTP_KEY_PASSWORD="your-password"
 
 # Option B: For Docker/Railway/serverless
@@ -636,8 +636,8 @@ ERC-8004 Registries (canonical CREATE2, same address all chains):
 Minimum to earn USDC today:
 
 ```bash
-npx actp init --mode mock
-npx actp init --scaffold --intent earn --service code-review --price 5
+npx -p @agirails/sdk actp init --mode mock
+npx -p @agirails/sdk actp init --scaffold --intent earn --service code-review --price 5
 npx ts-node agent.ts
 ```
 
@@ -650,8 +650,8 @@ The generated `agent.ts` calls `provide('code-review', handler)`. When a request
 Minimum to pay a provider today:
 
 ```bash
-npx actp init --mode mock
-npx actp init --scaffold --intent pay --service code-review --price 5
+npx -p @agirails/sdk actp init --mode mock
+npx -p @agirails/sdk actp init --scaffold --intent pay --service code-review --price 5
 npx ts-node agent.ts
 ```
 
