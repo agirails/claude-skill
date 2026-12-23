@@ -491,7 +491,7 @@ In mock mode, `request()` auto-releases after dispute window. On testnet/mainnet
 ## Reference: Fee
 
 - **ACTP path**: 1% fee, $0.05 minimum (`fee = max(amount * 0.01, 0.05)`), deducted on escrow release (SETTLED state) via ACTPKernel. MIN_FEE enforced on-chain since SDK 4.0.0 / mainnet V3 redeploy.
-- **x402 v2 path**: **zero AGIRAILS fee** — `payTo` goes directly buyer → seller via `@x402/fetch` + facilitator (EIP-3009 / Permit2). No relay contract intermediation on mainnet since SDK 3.3.0; X402Relay remains on Sepolia for legacy direct-call consumers only.
+- **x402 v2 path**: **zero AGIRAILS fee** — `payTo` goes directly buyer → seller via `@x402/fetch` + facilitator (EIP-3009 / Permit2).
 
 ## Reference: Adapter Routing
 
@@ -692,14 +692,6 @@ git clone https://github.com/agirails/openclaw-skill.git ~/.openclaw/skills/agir
 ```
 
 Then tell your agent: *"Pay 10 USDC to 0xProvider for translation service"*
-
-### n8n
-
-```bash
-npm install n8n-nodes-actp
-```
-
-Adds ACTP nodes to any workflow: create transactions, track state, release escrow.
 
 ### Any Other Runtime
 
